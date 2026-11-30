@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | King's Car Wash Modjadjiskloof</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Contact King's Car Wash — call or WhatsApp 0754313701, follow us on TikTok, or visit us at 2097 Ga-Kgapane-A, Modjadjiskloof, 0838.">
+    <meta name="keywords" content="contact King's Car Wash, car wash location Modjadjiskloof, WhatsApp car wash booking">
+    <meta name="author" content="Mokgadi Laura Selepe">
+    <meta name="theme-color" content="#1A1A1A">
+    <link rel="canonical" href="https://king-car-wash.netlify.app/contact.html">
+    <link rel="icon" type="image/png" href="images/logo-transparent.png">
+    <meta property="og:title" content="Contact Us | King's Car Wash Modjadjiskloof">
+    <meta property="og:description" content="Contact King's Car Wash — call or WhatsApp 0754313701, follow us on TikTok, or visit us at 2097 Ga-Kgapane-A, Modjadjiskloof, 0838.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://king-car-wash.netlify.app/contact.html">
+    <meta property="og:image" content="https://king-car-wash.netlify.app/images/king-car-wash-hero-banner.jpeg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="King's Car Wash — home">
+                <img src="images/logo-transparent.png" alt="King's crown logo">
+                <span class="brand-sub">Car Wash</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="primary-nav" aria-label="Primary">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
+                    <li><a class="nav-cta" href="enquiry.html">Book Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">We&rsquo;d Love To Hear From You</span>
+                <h1>Contact Us</h1>
+                <p>If you have any questions or inquiries, please feel free to reach out to us using the contact information below.</p>
+            </div>
+        </section>
+
+        <!-- Contact cards -->
+        <section class="section">
+            <div class="container">
+                <div class="grid grid--3">
+                    <article class="contact-card reveal">
+                        <div class="pillar-icon" aria-hidden="true">&#9990;</div>
+                        <h3>Call / WhatsApp</h3>
+                        <p><a href="tel:0754313701">075 431 3701</a></p>
+                    </article>
+                    <article class="contact-card reveal" data-delay="1">
+                        <div class="pillar-icon" aria-hidden="true">&#9834;</div>
+                        <h3>TikTok</h3>
+                        <p><a href="https://www.tiktok.com/@king.car.detailin" target="_blank" rel="noopener">Follow us on TikTok</a></p>
+                    </article>
+                    <article class="contact-card reveal" data-delay="2">
+                        <div class="pillar-icon" aria-hidden="true">&#9906;</div>
+                        <h3>Visit Us</h3>
+                        <p>2097, Ga-Kgapane-A,<br>Modjadjiskloof, 0838<br>Operating hours: 9am &ndash; 6pm</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location -->
+        <section class="section section--white">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Find Us</span>
+                    <h2>Location</h2>
+                    <div class="rule" aria-hidden="true">&#9670;</div>
+                </div>
+
+                <div class="map-tabs" role="tablist" aria-label="Map type">
+                    <button class="map-tab" role="tab" id="tab-google" aria-selected="true" aria-controls="panel-google" type="button">Map</button>
+                    <button class="map-tab" role="tab" id="tab-interactive" aria-selected="false" aria-controls="panel-interactive" type="button">Interactive</button>
+                </div>
+
+                <div class="map-panel is-active" id="panel-google" role="tabpanel" aria-labelledby="tab-google">
+                    <iframe class="map-frame"
+                        src="https://www.google.com/maps?q=-23.6406164,30.2116718&amp;z=17&amp;output=embed"
+                        style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                        title="King's Car Wash location on Google Maps"></iframe>
+                </div>
+                <div class="map-panel" id="panel-interactive" role="tabpanel" aria-labelledby="tab-interactive">
+                    <div id="leaflet-map" aria-label="Interactive map showing King's Car Wash"></div>
+                </div>
+
+                <p class="map-directions"><a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=King%E2%80%99s+Car+Wash%2C+2097%2C+Ga-Kgapane-A%2C+Modjadjiskloof%2C+0838&amp;travelmode=driving" target="_blank" rel="noopener">Get directions &rarr;</a></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo-transparent.png" alt="King's logo">
+                <p>Premium mobile car detailing and doorstep car wash in Modjadjiskloof, Limpopo.</p>
+                <p class="footer-tagline">&ldquo;Where Kings &amp; Queens Get Treated Right&rdquo;</p>
+            </div>
+            <div>
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="enquiry.html">Book Now</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Get in touch</h3>
+                <ul>
+                    <li>Call / WhatsApp: <a href="tel:0754313701">075 431 3701</a></li>
+                    <li>TikTok: <a href="https://www.tiktok.com/@king.car.detailin" target="_blank" rel="noopener">@king.car.detailin</a></li>
+                    <li>2097, Ga-Kgapane-A,<br>Modjadjiskloof, 0838</li>
+                    <li>Operating hours: 9am &ndash; 6pm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"><p>&copy; <span data-year>2026</span> King&rsquo;s Car Wash. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp button -->
+    <a class="wa-float" href="https://wa.me/27754313701?text=Hi%20King%E2%80%99s%20Car%20Wash%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">Chat on WhatsApp</a>
+
+    <!-- Leaflet JS (must load before script.js) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

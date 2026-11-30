@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Wash | King's Car Wash Appointment Enquiry</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Book your car wash appointment at King's Car Wash. Get instant quotes on exterior wash, interior detailing and full-service packages.">
+    <meta name="keywords" content="book car wash, car wash appointment Modjadjiskloof, car detailing booking, King's Car Wash booking">
+    <meta name="author" content="Mokgadi Laura Selepe">
+    <meta name="theme-color" content="#1A1A1A">
+    <link rel="canonical" href="https://king-car-wash.netlify.app/enquiry.html">
+    <link rel="icon" type="image/png" href="images/logo-transparent.png">
+    <meta property="og:title" content="Book Your Wash | King's Car Wash Appointment Enquiry">
+    <meta property="og:description" content="Book your car wash appointment at King's Car Wash. Get instant quotes on exterior wash, interior detailing and full-service packages.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://king-car-wash.netlify.app/enquiry.html">
+    <meta property="og:image" content="https://king-car-wash.netlify.app/images/king-car-wash-hero-banner.jpeg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="King's Car Wash — home">
+                <img src="images/logo-transparent.png" alt="King's crown logo">
+                <span class="brand-sub">Car Wash</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="site-nav" id="primary-nav" aria-label="Primary">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a class="nav-cta" href="enquiry.html" aria-current="page">Book Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">Reserve Your Slot</span>
+                <h1>Book Your Wash</h1>
+                <p>Fill out the form below to book your car wash appointment.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="form-card reveal">
+                    <form id="enquiryForm" novalidate>
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your full name" required minlength="2" autocomplete="name">
+                        <span class="error" id="err-name"></span>
+
+                        <label for="phone">Phone (SA format: 0XXXXXXXXX)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="0754313701" required pattern="0[0-9]{9}" autocomplete="tel">
+                        <span class="error" id="err-phone"></span>
+
+                        <label for="service">Service</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service</option>
+                            <option value="normal" data-price="109.99">Normal Wash &mdash; R109.99</option>
+                            <option value="detail" data-price="399.99">Detail Package &mdash; from R399.99</option>
+                        </select>
+                        <span class="error" id="err-service"></span>
+
+                        <label for="vehicle">Vehicle Type</label>
+                        <select id="vehicle" name="vehicle" required>
+                            <option value="">Select vehicle type</option>
+                            <option value="hatchback">Hatchback</option>
+                            <option value="sedan">Sedan</option>
+                            <option value="suv">SUV / Single Cab / Super Cab</option>
+                            <option value="seven-seater">7 Seater / Double Cab</option>
+                        </select>
+                        <span class="error" id="err-vehicle"></span>
+
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" name="date" required>
+                        <span class="error" id="err-date"></span>
+
+                        <label for="volunteer">Are you interested in volunteering or sponsoring?</label>
+                        <select id="volunteer" name="volunteer">
+                            <option value="no">No</option>
+                            <option value="volunteer">Yes &mdash; I want to volunteer</option>
+                            <option value="sponsor">Yes &mdash; I want to sponsor</option>
+                        </select>
+
+                        <label for="message">Additional notes</label>
+                        <textarea id="message" name="message" maxlength="500"></textarea>
+                        <span class="error" id="err-message"></span>
+
+                        <button type="submit" class="btn btn-primary">Submit Enquiry</button>
+                    </form>
+                </div>
+
+                <div id="enquiryResponse" class="form-response" role="status" aria-live="polite"></div>
+
+                <div class="help-card reveal">
+                    <div class="rule" aria-hidden="true">&#9670;</div>
+                    <h3>Need help choosing a service?</h3>
+                    <p>Call us or WhatsApp us &mdash; we&rsquo;ll recommend the best option for your vehicle.</p>
+                    <div class="btn-row" style="justify-content:center"><a href="tel:0754313701" class="btn btn-outline">Call Now</a></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo-transparent.png" alt="King's logo">
+                <p>Premium mobile car detailing and doorstep car wash in Modjadjiskloof, Limpopo.</p>
+                <p class="footer-tagline">&ldquo;Where Kings &amp; Queens Get Treated Right&rdquo;</p>
+            </div>
+            <div>
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="enquiry.html">Book Now</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Get in touch</h3>
+                <ul>
+                    <li>Call / WhatsApp: <a href="tel:0754313701">075 431 3701</a></li>
+                    <li>TikTok: <a href="https://www.tiktok.com/@king.car.detailin" target="_blank" rel="noopener">@king.car.detailin</a></li>
+                    <li>2097, Ga-Kgapane-A,<br>Modjadjiskloof, 0838</li>
+                    <li>Operating hours: 9am &ndash; 6pm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"><p>&copy; <span data-year>2026</span> King&rsquo;s Car Wash. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp button -->
+    <a class="wa-float" href="https://wa.me/27754313701?text=Hi%20King%E2%80%99s%20Car%20Wash%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">Chat on WhatsApp</a>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
