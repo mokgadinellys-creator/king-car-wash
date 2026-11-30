@@ -973,3 +973,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* About page: show the full landscape banner instead of cropping it */
 .framed-photo--banner img { aspect-ratio: 4 / 3; }
 @media (max-width: 960px) { .framed-photo--banner { max-width: 560px; } }
+
+/* Helper text under form fields */
+.field-hint { display: block; margin: 0.15rem 0 0.25rem; font-size: 0.8rem; color: var(--colour-grey); }
