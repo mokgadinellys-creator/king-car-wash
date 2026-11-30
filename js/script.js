@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function () {
             'suv': 'SUV / Single Cab / Super Cab',
             'seven-seater': '7 Seater / Double Cab'
         };
-        var fields = ['name', 'phone', 'service', 'vehicle', 'date'];
+        var fields = ['name', 'phone', 'service', 'vehicle', 'date', 'time'];
         var msgEl = document.getElementById('message');
         var dateEl = document.getElementById('date');
 
@@ -223,6 +223,41 @@ document.addEventListener('DOMContentLoaded', function () {
         var vehSelect = document.getElementById('vehicle');
         if (wanted && svcSelect && PRICES[wanted]) svcSelect.value = wanted;
         if (wantedVehicle && vehSelect && VEHICLE_NAMES[wantedVehicle]) vehSelect.value = wantedVehicle;
+
+        /* Booking times: 9am-5pm; detail packages only until 4pm */
+        var LAST_BOOKING = '17:00';
+        var LAST_DETAIL = '16:00';
+        var timeEl = document.getElementById('time');
+        var timeHint = document.getElementById('timeHint');
+        var fmt12 = function (t) {
+            var p = t.split(':'), h = +p[0];
+            return ((h % 12) || 12) + ':' + p[1] + (h < 12 ? ' am' : ' pm');
+        };
+        var syncTimeOptions = function () {
+            if (!timeEl || !svcSelect) return;
+            var isDetail = svcSelect.value === 'detail';
+            var limit = isDetail ? LAST_DETAIL : LAST_BOOKING;
+            Array.prototype.forEach.call(timeEl.options, function (opt) {
+                if (!opt.value) return;
+                var late = opt.value > limit;
+                opt.disabled = late;
+                opt.hidden = late;
+            });
+            var errT = document.getElementById('err-time');
+            if (timeEl.value && timeEl.value > limit) {
+                timeEl.value = '';
+                if (errT) errT.textContent = 'Detail packages can only be booked up to 4pm \u2014 please choose an earlier time.';
+                timeEl.classList.add('invalid');
+            }
+            if (timeHint) {
+                timeHint.textContent = isDetail
+                    ? 'Detail packages can only be booked from 9am up to 4pm.'
+                    : 'Bookings are from 9am to 5pm. (Detail packages can only be booked up to 4pm.)';
+            }
+        };
+        if (svcSelect) svcSelect.addEventListener('change', syncTimeOptions);
+        enquiryForm.addEventListener('reset', function () { setTimeout(syncTimeOptions, 0); });
+        syncTimeOptions();
 
         /* Don't allow past dates in the picker */
         var pad = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -251,9 +286,25 @@ document.addEventListener('DOMContentLoaded', function () {
                 var today = new Date(); today.setHours(0, 0, 0, 0);
                 if (parseLocalDate(el.value) < today) msg = 'Preferred date cannot be in the past.';
             }
+            if (!msg && id === 'time') {
+                var limit = svcSelect.value === 'detail' ? LAST_DETAIL : LAST_BOOKING;
+                if (el.value < '09:00' || el.value > LAST_BOOKING) {
+                    msg = 'Bookings are only from 9am to 5pm.';
+                } else if (el.value > limit) {
+                    msg = 'Detail packages can only be booked up to 4pm.';
+                } else if (dateEl.value) {
+                    var n = new Date();
+                    if (parseLocalDate(dateEl.value).toDateString() === n.toDateString() &&
+                        el.value <= pad(n.getHours()) + ':' + pad(n.getMinutes())) {
+                        msg = 'That time has already passed today. Please choose a later time or another date.';
+                    }
+                }
+            }
             if (msg) { el.classList.add('invalid'); err.textContent = msg; return false; }
             return true;
         };
+
+        if (dateEl) dateEl.addEventListener('change', function () { if (timeEl && timeEl.value) validateField('time'); });
 
         fields.forEach(function (id) {
             var el = document.getElementById(id);
@@ -295,6 +346,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var dateStr = parseLocalDate(dateEl.value).toLocaleDateString('en-ZA', {
                 weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
             });
+            var timeStr = fmt12(timeEl.value);
             var vol = document.getElementById('volunteer').value;
             var notes = msgEl ? msgEl.value.trim() : '';
 
@@ -304,6 +356,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 'Service: ' + svcText + '\n' +
                 'Vehicle: ' + vehText + '\n' +
                 'Preferred date: ' + dateStr + '\n' +
+                'Preferred time: ' + timeStr + '\n' +
                 (notes ? 'Notes: ' + notes + '\n' : '') +
                 (vol !== 'no' ? 'I\u2019d also like to ' + vol + '.\n' : '');
             var waLink = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(wa);
@@ -312,7 +365,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 '<strong>Service:</strong> ' + svcText + '<br>' +
                 '<strong>Vehicle:</strong> ' + vehText + '<br>' +
                 '<strong>Estimated price:</strong> R' + price.toFixed(2) + (svc === 'detail' && veh === 'seven-seater' ? ' (from)' : '') + '<br>' +
-                '<strong>Requested date:</strong> ' + dateStr + '<br><br>' +
+                '<strong>Requested date:</strong> ' + dateStr + '<br>' +
+                '<strong>Requested time:</strong> ' + timeStr + '<br><br>' +
                 '<strong>Last step:</strong> tap the button below to send this to us on WhatsApp so we can confirm your slot.<br>' +
                 '<a class="btn btn-primary" href="' + waLink + '" target="_blank" rel="noopener">Send on WhatsApp</a>';
             if (vol !== 'no') {
