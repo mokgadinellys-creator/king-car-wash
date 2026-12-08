@@ -4,6 +4,7 @@
    CONFIG — change this value if the WhatsApp number changes
    ============================================================ */
 var WHATSAPP_NUMBER = '27754313701';              // 0754313701 in international format
+var GA_MEASUREMENT_ID = 'G-B18Z8GSE1X';  // Google Analytics measurement ID (G-XXXXXXX)
 
 document.addEventListener('DOMContentLoaded', function () {
 
