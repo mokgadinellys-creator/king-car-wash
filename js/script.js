@@ -1,12 +1,48 @@
 /* ============================================================
    KING'S CAR WASH — MAIN JAVASCRIPT (Elegant upgrade)
    ------------------------------------------------------------
-   CONFIG — change this value if the WhatsApp number changes
+   CONFIG — change these values if the business details change
    ============================================================ */
 var WHATSAPP_NUMBER = '27754313701';              // 0754313701 in international format
-var GA_MEASUREMENT_ID = 'G-B18Z8GSE1X';  // Google Analytics measurement ID (G-XXXXXXX)
+var GA_MEASUREMENT_ID = 'G-B18Z8GSE1X';             // Google Analytics ID. Leave '' to switch tracking off.
+
+/* ------------------------------------------------------------
+   VISITOR ANALYTICS (Google Analytics 4)
+   Does nothing until GA_MEASUREMENT_ID is filled in above.
+   ------------------------------------------------------------ */
+(function () {
+    if (!GA_MEASUREMENT_ID) return;
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
+    document.head.appendChild(tag);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_MEASUREMENT_ID);
+})();
+
+function track(eventName, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', eventName, params || {});
+}
 
 document.addEventListener('DOMContentLoaded', function () {
+
+    /* ========================================================
+       0. TRACK CLICKS ON WHATSAPP + PHONE LINKS
+       ======================================================== */
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        var info = { link_text: (a.textContent || '').trim().slice(0, 60), page_path: window.location.pathname };
+        if (href.indexOf('https://wa.me/') === 0) {
+            /* the "Send on WhatsApp" button shown after the booking form = booking sent */
+            track(a.closest('#enquiryResponse') ? 'booking_whatsapp_click' : 'whatsapp_click', info);
+        } else if (href.indexOf('tel:') === 0) {
+            track('phone_click', info);
+        }
+    });
 
     /* ========================================================
        1. NAVIGATION (hamburger, scroll shadow, auto-close)
@@ -375,6 +411,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             box.innerHTML = html;
             box.querySelector('strong').textContent = name;   // safe insert of the visitor's name
+            track('booking_request', { service: svc, vehicle: veh });
             box.className = 'form-response success';
             box.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
